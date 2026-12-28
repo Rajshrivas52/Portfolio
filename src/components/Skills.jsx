@@ -22,16 +22,38 @@ function SkillGroupCard({ group, index }) {
       <h3 className="stamp text-2xl text-ink mb-4 -rotate-1 inline-block">
         {group.category}
       </h3>
-      <div className="flex flex-wrap gap-2">
-        {group.items.map((skill) => (
-          <span
-            key={skill}
-            className={`font-mono text-xs px-3 py-1.5 rounded-full border ${pillStyles[tone]}`}
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
+      {group.subgroups ? (
+        <div className="space-y-4">
+          {group.subgroups.map((subgroup) => (
+            <div key={subgroup.label}>
+              <p className="font-mono text-[11px] uppercase tracking-wide text-inkSoft mb-2">
+                {subgroup.label}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {subgroup.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className={`font-mono text-xs px-3 py-1.5 rounded-full border ${pillStyles[tone]}`}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {group.items.map((skill) => (
+            <span
+              key={skill}
+              className={`font-mono text-xs px-3 py-1.5 rounded-full border ${pillStyles[tone]}`}
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

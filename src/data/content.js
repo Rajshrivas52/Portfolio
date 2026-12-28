@@ -180,6 +180,36 @@ export const skillGroups = [
       'Streamlit',
     ],
   },
+  {
+    category: 'UI/UX Design',
+    subgroups: [
+      {
+        label: 'UI Design',
+        items: [
+          'Visual Hierarchy',
+          'Typography',
+          'Color Theory',
+          'Layout & Composition',
+          'Responsive Design',
+          'Design Systems',
+        ],
+      },
+      {
+        label: 'UX Design',
+        items: [
+          'Wireframing',
+          'Prototyping',
+          'User Research',
+          'User Journey Mapping',
+          'Usability Principles',
+        ],
+      },
+      {
+        label: 'Design Tools',
+        items: ['Figma', 'Canva', 'Google Stitch', 'FigJam'],
+      },
+    ],
+  },
 ];
 
 export const certifications = [
